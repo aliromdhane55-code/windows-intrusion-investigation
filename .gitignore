@@ -1,0 +1,5 @@
+*.zip
+*.evtx
+*.pcap
+data/
+raw/
