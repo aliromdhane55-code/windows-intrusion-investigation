@@ -1,0 +1,6 @@
+// Where and when each spelling of the Security channel appears
+FROM apt29-day1-*
+| WHERE TO_LOWER(Channel) == "security"
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY Channel, Hostname, SourceModuleType.keyword
+| SORT Hostname, Channel

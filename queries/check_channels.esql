@@ -1,0 +1,4 @@
+// All Channel values, including case variants
+FROM apt29-day1-*
+| STATS events = COUNT(*) BY Channel
+| SORT Channel

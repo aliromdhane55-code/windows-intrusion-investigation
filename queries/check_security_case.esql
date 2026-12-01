@@ -1,0 +1,4 @@
+// Proves Security/security is only a case difference. Expected: 10973
+FROM apt29-day1-*
+| WHERE TO_LOWER(Channel) == "security" AND EventID == 4658
+| STATS events = COUNT(*)

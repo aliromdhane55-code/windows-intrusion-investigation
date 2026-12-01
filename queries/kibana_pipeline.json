@@ -1,0 +1,20 @@
+{
+  "description": "APT29 Day 1 - set @timestamp from EventTime (UTC-4) and keep collector time",
+  "processors": [
+    {
+      "rename": {
+        "field": "@timestamp",
+        "target_field": "collector_timestamp",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "field": "EventTime",
+        "formats": ["yyyy-MM-dd HH:mm:ss"],
+        "timezone": "-04:00",
+        "target_field": "@timestamp"
+      }
+    }
+  ]
+}

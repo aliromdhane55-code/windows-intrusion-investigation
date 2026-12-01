@@ -1,0 +1,446 @@
+{
+  "properties": {
+    "@timestamp": {
+      "type": "date"
+    },
+    "@version": {
+      "type": "long"
+    },
+    "AccessList": {
+      "type": "text"
+    },
+    "AccessMask": {
+      "type": "keyword"
+    },
+    "AccessReason": {
+      "type": "keyword"
+    },
+    "AccountName": {
+      "type": "keyword"
+    },
+    "AccountType": {
+      "type": "keyword"
+    },
+    "Application": {
+      "type": "keyword"
+    },
+    "AuthenticationPackageName": {
+      "type": "keyword"
+    },
+    "CallTrace": {
+      "type": "text"
+    },
+    "Category": {
+      "type": "keyword"
+    },
+    "Channel": {
+      "type": "keyword"
+    },
+    "CommandLine": {
+      "type": "text"
+    },
+    "Company": {
+      "type": "keyword"
+    },
+    "CreationUtcTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd HH:mm:ss.SSS"
+    },
+    "CurrentDirectory": {
+      "type": "keyword"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "DestAddress": {
+      "type": "ip"
+    },
+    "DestPort": {
+      "type": "long"
+    },
+    "DestinationHostname": {
+      "type": "keyword"
+    },
+    "DestinationIp": {
+      "type": "ip"
+    },
+    "DestinationIsIpv6": {
+      "type": "boolean"
+    },
+    "DestinationPort": {
+      "type": "long"
+    },
+    "DestinationPortName": {
+      "type": "keyword"
+    },
+    "Details": {
+      "type": "keyword"
+    },
+    "Direction": {
+      "type": "keyword"
+    },
+    "DisabledPrivilegeList": {
+      "type": "keyword"
+    },
+    "Domain": {
+      "type": "keyword"
+    },
+    "ElevatedToken": {
+      "type": "keyword"
+    },
+    "EnabledPrivilegeList": {
+      "type": "keyword"
+    },
+    "EventCountTotal": {
+      "type": "long"
+    },
+    "EventID": {
+      "type": "long"
+    },
+    "EventIdx": {
+      "type": "long"
+    },
+    "EventReceivedTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "EventTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "EventType": {
+      "type": "keyword"
+    },
+    "ExecutionProcessID": {
+      "type": "long"
+    },
+    "FileVersion": {
+      "type": "keyword"
+    },
+    "FilterRTID": {
+      "type": "long"
+    },
+    "GrantedAccess": {
+      "type": "keyword"
+    },
+    "GroupMembership": {
+      "type": "text"
+    },
+    "HandleId": {
+      "type": "keyword"
+    },
+    "Hashes": {
+      "type": "keyword"
+    },
+    "Hostname": {
+      "type": "keyword"
+    },
+    "Image": {
+      "type": "keyword"
+    },
+    "ImageLoaded": {
+      "type": "keyword"
+    },
+    "ImpersonationLevel": {
+      "type": "keyword"
+    },
+    "Initiated": {
+      "type": "boolean"
+    },
+    "IntegrityLevel": {
+      "type": "keyword"
+    },
+    "IpAddress": {
+      "type": "ip"
+    },
+    "IpPort": {
+      "type": "long"
+    },
+    "KeyLength": {
+      "type": "long"
+    },
+    "Keywords": {
+      "type": "long"
+    },
+    "LayerName": {
+      "type": "keyword"
+    },
+    "LayerRTID": {
+      "type": "long"
+    },
+    "LmPackageName": {
+      "type": "keyword"
+    },
+    "LogonGuid": {
+      "type": "keyword"
+    },
+    "LogonId": {
+      "type": "keyword"
+    },
+    "LogonProcessName": {
+      "type": "keyword"
+    },
+    "LogonType": {
+      "type": "long"
+    },
+    "MandatoryLabel": {
+      "type": "keyword"
+    },
+    "Message": {
+      "type": "text"
+    },
+    "NewProcessId": {
+      "type": "keyword"
+    },
+    "NewProcessName": {
+      "type": "keyword"
+    },
+    "ObjectName": {
+      "type": "keyword"
+    },
+    "ObjectServer": {
+      "type": "text"
+    },
+    "ObjectType": {
+      "type": "keyword"
+    },
+    "Opcode": {
+      "type": "keyword"
+    },
+    "OpcodeValue": {
+      "type": "long"
+    },
+    "OriginalFileName": {
+      "type": "keyword"
+    },
+    "ParentCommandLine": {
+      "type": "keyword"
+    },
+    "ParentImage": {
+      "type": "keyword"
+    },
+    "ParentProcessGuid": {
+      "type": "keyword"
+    },
+    "ParentProcessId": {
+      "type": "long"
+    },
+    "ParentProcessName": {
+      "type": "keyword"
+    },
+    "PipeName": {
+      "type": "keyword"
+    },
+    "PrivilegeList": {
+      "type": "text"
+    },
+    "ProcessGuid": {
+      "type": "keyword"
+    },
+    "ProcessId": {
+      "type": "keyword"
+    },
+    "ProcessName": {
+      "type": "keyword"
+    },
+    "Product": {
+      "type": "keyword"
+    },
+    "Protocol": {
+      "type": "keyword"
+    },
+    "ProviderGuid": {
+      "type": "keyword"
+    },
+    "QueryName": {
+      "type": "keyword"
+    },
+    "QueryResults": {
+      "type": "keyword"
+    },
+    "QueryStatus": {
+      "type": "long"
+    },
+    "RecordNumber": {
+      "type": "long"
+    },
+    "RemoteMachineID": {
+      "type": "keyword"
+    },
+    "RemoteUserID": {
+      "type": "keyword"
+    },
+    "ResourceAttributes": {
+      "type": "keyword"
+    },
+    "RestrictedAdminMode": {
+      "type": "keyword"
+    },
+    "RestrictedSidCount": {
+      "type": "long"
+    },
+    "RuleName": {
+      "type": "keyword"
+    },
+    "Service": {
+      "type": "keyword"
+    },
+    "Severity": {
+      "type": "keyword"
+    },
+    "SeverityValue": {
+      "type": "long"
+    },
+    "Signature": {
+      "type": "keyword"
+    },
+    "SignatureStatus": {
+      "type": "keyword"
+    },
+    "Signed": {
+      "type": "boolean"
+    },
+    "SourceAddress": {
+      "type": "ip"
+    },
+    "SourceHandleId": {
+      "type": "keyword"
+    },
+    "SourceHostname": {
+      "type": "keyword"
+    },
+    "SourceImage": {
+      "type": "keyword"
+    },
+    "SourceIp": {
+      "type": "ip"
+    },
+    "SourceIsIpv6": {
+      "type": "boolean"
+    },
+    "SourceModuleName": {
+      "type": "keyword"
+    },
+    "SourceModuleType": {
+      "type": "keyword"
+    },
+    "SourceName": {
+      "type": "keyword"
+    },
+    "SourcePort": {
+      "type": "long"
+    },
+    "SourcePortName": {
+      "type": "keyword"
+    },
+    "SourceProcessGUID": {
+      "type": "keyword"
+    },
+    "SourceProcessId": {
+      "type": "keyword"
+    },
+    "SourceThreadId": {
+      "type": "long"
+    },
+    "Status": {
+      "type": "keyword"
+    },
+    "SubjectDomainName": {
+      "type": "keyword"
+    },
+    "SubjectLogonId": {
+      "type": "keyword"
+    },
+    "SubjectUserName": {
+      "type": "keyword"
+    },
+    "SubjectUserSid": {
+      "type": "keyword"
+    },
+    "TargetDomainName": {
+      "type": "keyword"
+    },
+    "TargetFilename": {
+      "type": "keyword"
+    },
+    "TargetHandleId": {
+      "type": "keyword"
+    },
+    "TargetImage": {
+      "type": "keyword"
+    },
+    "TargetLinkedLogonId": {
+      "type": "keyword"
+    },
+    "TargetLogonId": {
+      "type": "keyword"
+    },
+    "TargetObject": {
+      "type": "keyword"
+    },
+    "TargetOutboundDomainName": {
+      "type": "keyword"
+    },
+    "TargetOutboundUserName": {
+      "type": "keyword"
+    },
+    "TargetProcessGUID": {
+      "type": "keyword"
+    },
+    "TargetProcessId": {
+      "type": "keyword"
+    },
+    "TargetUserName": {
+      "type": "keyword"
+    },
+    "TargetUserSid": {
+      "type": "keyword"
+    },
+    "Task": {
+      "type": "long"
+    },
+    "TerminalSessionId": {
+      "type": "long"
+    },
+    "ThreadID": {
+      "type": "long"
+    },
+    "TokenElevationType": {
+      "type": "keyword"
+    },
+    "TransactionId": {
+      "type": "keyword"
+    },
+    "TransmittedServices": {
+      "type": "keyword"
+    },
+    "User": {
+      "type": "keyword"
+    },
+    "UserID": {
+      "type": "keyword"
+    },
+    "UtcTime": {
+      "type": "date",
+      "format": "yyyy-MM-dd HH:mm:ss.SSS"
+    },
+    "Version": {
+      "type": "long"
+    },
+    "VirtualAccount": {
+      "type": "keyword"
+    },
+    "WorkstationName": {
+      "type": "keyword"
+    },
+    "host": {
+      "type": "keyword"
+    },
+    "port": {
+      "type": "long"
+    },
+    "tags": {
+      "type": "keyword"
+    }
+  }
+}

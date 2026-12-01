@@ -1,0 +1,5 @@
+// Top 25 Channel + EventID, compared with eventids_by_channel.csv
+FROM apt29-day1-*
+| STATS events = COUNT(*) BY Channel, EventID
+| SORT events DESC
+| LIMIT 25

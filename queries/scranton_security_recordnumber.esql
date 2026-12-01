@@ -1,0 +1,8 @@
+// RecordNumber continuity on SCRANTON around the Security -> security change (03:18:35 UTC)
+FROM apt29-day1-*
+| WHERE Hostname == "SCRANTON.dmevals.local"
+    AND TO_LOWER(Channel) == "security"
+    AND @timestamp >= TO_DATETIME("2020-05-02T03:18:25Z")
+    AND @timestamp <= TO_DATETIME("2020-05-02T03:18:45Z")
+| KEEP @timestamp, Channel, RecordNumber, EventID
+| SORT RecordNumber

@@ -1,0 +1,5 @@
+// Host roles Q1: Kerberos (4768, 4769) and NTLM validation (4776) by host
+FROM apt29-day1-*
+| WHERE TO_LOWER(Channel) == "security" AND EventID IN (4768, 4769, 4776)
+| STATS events = COUNT(*) BY Hostname, EventID
+| SORT Hostname

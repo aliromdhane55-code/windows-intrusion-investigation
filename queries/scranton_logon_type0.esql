@@ -1,0 +1,7 @@
+// Logon type 0 on SCRANTON: does it coincide with 03:18:35 UTC?
+FROM apt29-day1-*
+| WHERE Hostname == "SCRANTON.dmevals.local"
+    AND TO_LOWER(Channel) == "security"
+    AND EventID == 4624
+    AND LogonType.keyword == "0"
+| KEEP @timestamp, Channel, RecordNumber, TargetUserName.keyword

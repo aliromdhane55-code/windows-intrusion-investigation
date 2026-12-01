@@ -1,0 +1,3 @@
+// Total imported documents. Expected: 196081
+FROM apt29-day1-*
+| STATS total = COUNT(*)

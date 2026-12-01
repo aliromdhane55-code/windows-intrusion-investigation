@@ -1,0 +1,4 @@
+// Documents per imported part. Expected: 40000 x4 and 36081
+FROM apt29-day1-* METADATA _index
+| STATS docs = COUNT(*) BY _index
+| SORT _index

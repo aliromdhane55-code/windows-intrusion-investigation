@@ -1,0 +1,4 @@
+// Events per host. Expected: SCRANTON 131119, NASHUA 29056, NEWYORK 23935, UTICA 11971
+FROM apt29-day1-*
+| STATS events = COUNT(*) BY Hostname
+| SORT events DESC

@@ -1,0 +1,5 @@
+// Host roles Q3: successful logons (4624) by host and logon type
+FROM apt29-day1-*
+| WHERE TO_LOWER(Channel) == "security" AND EventID == 4624
+| STATS logons = COUNT(*) BY Hostname, LogonType.keyword
+| SORT Hostname, LogonType.keyword
