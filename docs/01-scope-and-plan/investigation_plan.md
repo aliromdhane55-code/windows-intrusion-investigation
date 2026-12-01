@@ -64,11 +64,11 @@ The investigation is restricted to the available Windows telemetry from four mac
 
 2. **Do not consult the emulation plan before completing the investigation report.** The objective is to reach independent conclusions from the available evidence.
 
-3. **Declare prior knowledge.** Before the investigation, the investigator viewed the OTRF Security-Datasets `datasets/compound/apt29/day1` directory page in order to download the dataset.
-   [KEEP ONE LINE AND DELETE THE OTHER TWO:]
-   [What was seen: only the list of files and their names.]
-   [What was seen: the file list and a general description of the dataset.]
-   [What was seen: the file list and a description that mentions some attack steps: <describe briefly>.]
+3. **Declare prior knowledge.** 
+   Before the investigation, the investigator viewed the OTRF Security-Datasets `datasets/compound/apt29/day1` directory page in order to download the dataset.
+   
+   What was seen: the file list and a general description of the dataset.
+  
    The emulation plan, hackathon videos, and public write-ups of the APT29 evaluation were not consulted. This exposure is declared to keep the investigation transparent.
 
 4. **Separate facts from hypotheses.** Every important conclusion must be supported by an identifiable event or explicitly marked as an inference.
