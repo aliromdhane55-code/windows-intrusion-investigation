@@ -1,0 +1,7 @@
+// P1-B: events per second on SCRANTON around 03:18:35 UTC (activity interruption)
+FROM apt29-day1-*
+| WHERE Hostname == "SCRANTON.dmevals.local"
+    AND @timestamp >= TO_DATETIME("2020-05-02T03:18:30Z")
+    AND @timestamp <= TO_DATETIME("2020-05-02T03:19:30Z")
+| STATS events = COUNT(*) BY second = DATE_TRUNC(1 second, @timestamp)
+| SORT second

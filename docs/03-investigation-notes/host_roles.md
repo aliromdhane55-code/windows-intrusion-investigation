@@ -21,54 +21,55 @@ The same event (e.g. many network logons) means different things on a DC and on 
 
 ## 5. Investigation
 
-### Query 1 — Kerberos / NTLM validation (`queries/esql/host_roles_q1_kerberos.esql`)
+### Query 1 — Kerberos / NTLM validation (`host_roles_q1_kerberos.esql`)
 | Host | 4768 | 4769 | 4776 |
 |---|---|---|---|
 | NEWYORK | 14 | 28 | 1 |
 | Other hosts | 0 | 0 | 0 |
 
-### Query 2 — Role-indicating processes (`queries/esql/host_roles_q2_processes.esql`)
+### Query 2 — Role-indicating processes (`host_roles_q2_processes.esql`)
 | Host | Process | Launches |
 |---|---|---|
 | SCRANTON | c:\windows\explorer.exe | 1 |
 
 No other match in the 33-minute window.
 
-### Query 3 — Logon types (`queries/esql/host_roles_q3_logon_types.esql`)
+### Query 3 — Logon types, 4624 (`host_roles_q3_logon_types.esql`)
 | Host | Type 0 | Type 2 | Type 3 | Type 5 | Type 10 |
 |---|---|---|---|---|---|
 | NASHUA | | 8 | 14 | 3 | |
 | NEWYORK | | | 199 | 2 | |
-| SCRANTON | 1 | 7 | 5 | | 2 |
-| UTICA | [to complete: missing 10th row, expected 56 logons] | | | | |
+| SCRANTON | 1 | 7 | 5 | 56 | 2 |
+| UTICA | — | — | — | — | — |
 
-(Sum of visible rows: 241 of 297 Security 4624 events.)
+Total: 297 (matches inventory). **UTICA has no 4624 event in the dataset.**
+SCRANTON type 0 and most type 5 logons are explained by its restart at 03:18:30–03:19:18 (pivot P1).
 
 ## 6. Interpretation
 | Host | Supported role | Supporting evidence |
 |---|---|---|
-| NEWYORK | Domain Controller | 4768/4769 only on this host (Q1); 199 network logons (Q3); ADWS process |
-| NASHUA | Workstation (probable) | Interactive logons type 2 (Q3) |
-| SCRANTON | Used interactively; workstation vs server not determined | Logon types 2 and 10, explorer.exe launch (Q2, Q3) |
-| UTICA | Unknown | [to complete with Q3 result] |
+| NEWYORK | Domain Controller | 4768/4769 only on this host; 199 network logons; ADWS process |
+| NASHUA | Workstation (probable) | Interactive logons type 2 |
+| SCRANTON | Used interactively by a user; workstation more likely than server | Logon types 2 and 10, explorer.exe launch, restart requested on behalf of user `pbeesly` via RuntimeBroker.exe (P1) |
+| UTICA | Unknown | No logon events in the window |
 
 The initial hypothesis (SCRANTON = DC, based on event volume) was **contradicted** by the
 evidence: Kerberos ticket events are recorded only on NEWYORK. Event volume does not indicate role.
 
 ## 7. Alternatives
 - NASHUA: type 2 logons also occur when an administrator logs on to a server.
-- SCRANTON: interactive and RDP logons are possible on both workstations and administered servers.
+- SCRANTON: interactive and RDP use is possible on an administered server.
+- UTICA: sessions opened before 02:55:23 UTC would not appear as 4624 in this window.
 
 ## 8. Confidence
 | Host | Confidence | Reason |
 |---|---|---|
 | NEWYORK | High | Three independent indicators |
 | NASHUA | Medium | One indicator type |
-| SCRANTON | Low (exact type) | Interactive use shown, type not distinguished |
-| UTICA | — | Insufficient evidence so far |
+| SCRANTON | Medium | Interactive use and user-requested restart; server not excluded |
+| UTICA | — | Insufficient evidence |
 
 ## 9. Limitations and next pivot
-- Only 33 minutes of data: services started earlier do not appear in Sysmon 1.
-- UTICA has no PowerShell and no System logs.
-- Next: identify UTICA's logon types; check whether SCRANTON's type 0 logon coincides with the
-  `Security` → `security` change at 03:18:35 UTC (`queries/esql/scranton_logon_type0.esql`).
+- Only 33 minutes of data: services and sessions started earlier do not appear.
+- UTICA has no PowerShell, no System logs, and no 4624 in the window.
+- Next: identify UTICA's role from other sources (Sysmon 1 processes, Sysmon 3 connections).

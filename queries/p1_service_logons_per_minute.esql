@@ -1,0 +1,6 @@
+// P1-D: service logons (4624 type 5) on SCRANTON per minute
+FROM apt29-day1-*
+| WHERE Hostname == "SCRANTON.dmevals.local" AND TO_LOWER(Channel) == "security"
+    AND EventID == 4624 AND LogonType.keyword == "5"
+| STATS logons = COUNT(*) BY minute = DATE_TRUNC(1 minute, @timestamp)
+| SORT minute

@@ -12,7 +12,7 @@ The import was accepted only after the results matched the independent PowerShel
 | A — Documents per part | 40,000 ×4 and 36,081 | 40,000 ×4 and 36,081 | ✅ |
 | B — Field type conflicts | None | None (final mapping) | ✅ |
 | 3 — Total documents | 196,081 | 196,081 | ✅ |
-| 4 — Events per host | SCRANTON 131,119 / NASHUA 29,056 / NEWYORK 23,935 / UTICA 11,971 | [fill in from the result table] | |
+| 4 — Events per host | SCRANTON 131,119 / NASHUA 29,056 / NEWYORK 23,935 / UTICA 11,971 | Identical | ✅ |
 | 5 — Time range (UTC) | 02:55:23 → 03:28:17 | 02:55:23 → 03:28:17 | ✅ |
 | 6 — Top Channel + EventID | Same as eventids_by_channel.csv | Same, except Security split by case (see §4) | ✅ |
 | 7 — Channel totals | Sysmon 143,884; PowerShell/Operational 5,694; RDP logs 15 + 9; BITS 1 | Identical | ✅ |
@@ -60,6 +60,9 @@ evidence for questions Q2, Q6 and Q7. Without validation, the report could have 
 - The Security channel appears as both `Security` and `security`.
 - Proof it is only a case difference: Check 8 returns 10,973 with `TO_LOWER(Channel)`.
 - Rule for all queries: compare with `TO_LOWER(Channel)`.
-- Observation (open question): the lowercase variant exists only on SCRANTON, and the switch
-  happens at 03:18:35 UTC (`Security` last seen 03:18:35, `security` first seen 03:18:35).
-  Cause not established. Query: `queries/esql/security_channel_variants.esql`.
+- Observation (open question):- Cause identified (pivot P1): SCRANTON was restarted between 03:18:30 and 03:19:18 UTC.
+  After the restart, the collector writes the channel name in lowercase. RecordNumbers are
+  continuous across both spellings (70,082 → 95,019, no gaps): no events lost, log not cleared.
+
+## 5. Screenshots
+See `docs/05-images/` (files 05–08).

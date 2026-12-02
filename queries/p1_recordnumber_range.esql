@@ -1,0 +1,4 @@
+// P1-A: RecordNumber range per Channel variant on SCRANTON (gaps / continuity)
+FROM apt29-day1-*
+| WHERE Hostname == "SCRANTON.dmevals.local" AND TO_LOWER(Channel) == "security"
+| STATS events = COUNT(*), min_rec = MIN(RecordNumber), max_rec = MAX(RecordNumber) BY Channel

@@ -1,0 +1,8 @@
+// P1-C: shutdown / startup / logging-service / Sysmon state events on SCRANTON
+FROM apt29-day1-*
+| WHERE Hostname == "SCRANTON.dmevals.local" AND (
+      (TO_LOWER(Channel) == "security" AND EventID IN (1100, 4608, 4609))
+   OR (TO_LOWER(Channel) == "system" AND EventID IN (1074, 6005, 6006, 6008, 6013))
+   OR (Channel == "Microsoft-Windows-Sysmon/Operational" AND EventID IN (4, 16)))
+| KEEP @timestamp, Channel, EventID, RecordNumber, Message
+| SORT @timestamp
